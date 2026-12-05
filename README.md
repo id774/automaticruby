@@ -111,7 +111,7 @@ second user.
 The project began in February 2012 and this is the first release since 2015. The
 core, the Recipe format and the plugin contract are unchanged. What has changed
 is that it runs on a current Ruby, installs from a current RubyGems, and ships
-a plugin set every part of which still has somewhere to talk to. See
+a set of plugins that remain usable. See
 [`doc/VERSIONS`](doc/VERSIONS).
 
 ## 2. Features
