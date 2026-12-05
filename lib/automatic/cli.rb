@@ -103,13 +103,11 @@ module Automatic
       EXIT_FAILURE
     end
 
-    # Automatic::OptionalDependencyError is one of the failures reported as a
-    # message here: a Recipe naming a plugin whose optional gem is not
-    # installed is an operator's mistake with an answer, and the answer is in
-    # the message rather than in a backtrace. A LoadError raised from inside a
-    # plugin's own load -- for a different, unrelated missing file -- is not
-    # this, and is left alone along with everything else the plugin itself
-    # raises. See doc/PLUGINS.md section 2.7.
+    # Report Automatic::OptionalDependencyError with an error message rather
+    # than a backtrace, so the operator can identify and install the missing
+    # optional gem required by a Recipe. A LoadError raised within a plugin
+    # because another file is missing is allowed to propagate, as are other
+    # exceptions raised by the plugin itself. See doc/PLUGINS.md section 2.7.
     def run_recipe(path)
       unless File.exist?(resolve_recipe(path))
         @stderr.puts "automatic: no such recipe: #{path}"
@@ -157,8 +155,9 @@ module Automatic
     #
     # `feedbag` is an optional dependency: two subcommands out of seven use it,
     # and neither running a Recipe nor any other subcommand does. It is
-    # required through Automatic.require_optional, so that not having it is a
-    # sentence rather than a backtrace. See doc/POLICY.md section 9.1.
+    # required through Automatic.require_optional so a missing dependency
+    # produces an error message instead of a backtrace. See doc/POLICY.md
+    # section 9.1.
     def subcommands
       {
         'scaffold'      => method(:scaffold),
