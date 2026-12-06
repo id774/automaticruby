@@ -209,7 +209,7 @@ describe Automatic::Plugin::FilterClaude do
       serve(ClaudeSpec.refused(Net::HTTPInternalServerError, '500', 'server error'),
             ClaudeSpec.refused(Net::HTTPInternalServerError, '500', 'server error'))
       lambda { run(settings, one_item) }.
-        should raise_error(Automatic::Plugin::FilterClaude::Error, /gave up/)
+        should raise_error(Automatic::Plugin::FilterClaude::Error, /failed after/)
       posted.should have(2).requests
     end
 

@@ -10,9 +10,9 @@
 # Copyright::   Copyright (c) 2012-2026 Automatic Ruby Developers.
 #
 # One transformation: the item's description goes to the Kimi API under the
-# Recipe's prompt, and the answer becomes the item's description. What that
-# transformation is -- a summary, a translation, an extraction, a
-# classification -- is the prompt's business, not this plugin's.
+# Recipe's prompt, and the answer becomes the item's description. The prompt,
+# not this plugin, determines whether that transformation is a summary, a
+# translation, an extraction or a classification.
 #
 # Moonshot AI's Kimi offers an OpenAI-compatible chat completions interface,
 # and this plugin is still its own rather than a mode of FilterOpenAI. It is a
@@ -47,12 +47,11 @@ module Automatic::Plugin
     # against.
     READ_TIMEOUT = 300
 
-    # A failure that another attempt will not get past: a setting that is
-    # wrong, a request the service refuses, an answer this plugin cannot read.
+    # Retrying does not resolve an incorrect setting, a request the service
+    # refuses or a response this plugin cannot read.
     class Error < StandardError; end
 
-    # A failure that another attempt may get past: the network, a rate limit, a
-    # server error.
+    # Retrying may resolve a network error, a rate limit or a server error.
     class TemporaryError < StandardError; end
 
     def initialize(config, pipeline = [])
@@ -76,9 +75,9 @@ module Automatic::Plugin
 
     private
 
-    # Checked before the first request, because a Recipe this plugin cannot
-    # carry out is the operator's mistake and will be the same mistake on every
-    # item. The token is never named in a message.
+    # Validate the operator's Recipe settings before the first request. If
+    # the settings prevent this plugin from running, the same error will occur
+    # for every item. The token is never included in a message.
     def validate_settings
       raise ArgumentError, 'FilterKimi needs a token' if token.empty?
       raise ArgumentError, 'FilterKimi needs a model' if model.empty?
@@ -124,7 +123,7 @@ module Automatic::Plugin
           sleep(@config['interval'].to_i)
           retry
         end
-        raise Error, "FilterKimi gave up after #{retries} attempts: #{e.message}"
+        raise Error, "FilterKimi failed after #{retries} attempts: #{e.message}"
       end
     end
 
@@ -166,37 +165,37 @@ module Automatic::Plugin
       when Net::HTTPSuccess
         answer_text(parse(response.body))
       when Net::HTTPTooManyRequests, Net::HTTPServerError
-        raise TemporaryError, "Kimi answered #{response.code}: #{reason(response)}"
+        raise TemporaryError, "Kimi returned HTTP #{response.code}: #{reason(response)}"
       else
-        raise Error, "Kimi answered #{response.code}: #{reason(response)}"
+        raise Error, "Kimi returned HTTP #{response.code}: #{reason(response)}"
       end
     end
 
     def parse(body)
       JSON.parse(body.to_s)
     rescue JSON::ParserError => e
-      raise Error, "Kimi answered with something that is not JSON: #{e.message}"
+      raise Error, "Kimi returned a response body that is not JSON: #{e.message}"
     end
 
     # The first choice's message content, once the model says it is actually
-    # done. `reasoning_content`, when Kimi sends one alongside `content`, is
-    # never read here: it is not the answer, and it never becomes one. An
-    # answer this plugin cannot find is an error and not an empty description:
-    # a Recipe that published the empty string here would have thrown the
-    # article away and reported success.
+    # done. If Kimi returns `reasoning_content` alongside `content`, the
+    # reasoning content is not read or used as the answer. If no answer can
+    # be extracted, report an error rather than return an empty description.
+    # Publishing an empty string here would discard the article while
+    # reporting success.
     def answer_text(body)
       choices = body['choices']
       unless choices.is_a?(Array) && choices.first.is_a?(Hash)
-        raise Error, 'Kimi answered without a choice'
+        raise Error, 'Kimi returned a response without a choice'
       end
 
       choice  = choices.first
       message = choice['message']
-      raise Error, 'Kimi answered without a message' unless message.is_a?(Hash)
+      raise Error, 'Kimi returned a response without a message' unless message.is_a?(Hash)
       raise Error, "Kimi did not finish: #{choice['finish_reason']}" unless choice['finish_reason'] == 'stop'
 
       text = message['content'].to_s.strip
-      raise Error, 'Kimi answered with no content' if text.empty?
+      raise Error, 'Kimi returned a response with no content' if text.empty?
 
       text
     end

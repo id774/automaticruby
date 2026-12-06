@@ -182,7 +182,7 @@ describe Automatic::Plugin::FilterSakuraAI do
       serve(SakuraAISpec.refused(Net::HTTPInternalServerError, '500', 'server error'),
             SakuraAISpec.refused(Net::HTTPInternalServerError, '500', 'server error'))
       lambda { run(settings, one_item) }.
-        should raise_error(Automatic::Plugin::FilterSakuraAI::Error, /gave up/)
+        should raise_error(Automatic::Plugin::FilterSakuraAI::Error, /failed after/)
       posted.should have(2).requests
     end
 

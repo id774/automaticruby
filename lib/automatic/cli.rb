@@ -8,12 +8,13 @@
 # Updated::     Sep  9, 2026
 # Copyright::   Copyright (c) 2012-2026 Automatic Ruby Developers.
 #
-# Everything that belongs to being a command: option parsing, the subcommands,
-# and turning a failure into a message and an exit status.
+# This module parses command-line options, implements subcommands and converts
+# failures into messages and exit statuses.
 #
-# CLI.run returns an Integer and never calls exit. Deciding the process's fate
-# is bin/automatic's job, and returning the status is what makes the command
-# line testable without spawning a process. See doc/BASIC_DESIGN.md section 4.2.
+# CLI.run returns an Integer and never calls exit. bin/automatic uses the
+# returned value as the process exit status. Returning the status allows the
+# command line to be tested without spawning a process.
+# See doc/BASIC_DESIGN.md section 4.2.
 
 require 'automatic'
 require 'fileutils'
@@ -255,10 +256,10 @@ module Automatic
 
     # Bundled initial data (siteinfo, example config) is copied whenever its
     # own destination is missing, independent of whether the parent user
-    # directory already existed. That is what lets a re-run of scaffold heal a
-    # partially-scaffolded user directory instead of only ever populating a
-    # brand new one. See doc/DEPLOYMENT.md and doc/POLICY.md on scaffold only
-    # adding what is missing.
+    # directory already existed. Running scaffold again can therefore complete
+    # a partially populated user directory as well as populate a new one.
+    # See doc/DEPLOYMENT.md and doc/POLICY.md on scaffold only adding what is
+    # missing.
     def copy_bundled(src, dest)
       return if File.exist?(dest)
 

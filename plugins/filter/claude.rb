@@ -11,8 +11,8 @@
 #
 # One transformation: the item's description goes to the Anthropic Messages API
 # under the Recipe's prompt, and the answer becomes the item's description.
-# What that transformation is -- a summary, a translation, an extraction, a
-# classification -- is the prompt's business, not this plugin's.
+# The prompt, not this plugin, determines whether that transformation is a
+# summary, a translation, an extraction or a classification.
 #
 # This plugin knows Anthropic and nothing else. Its authentication is an
 # `x-api-key` header rather than a bearer token, it requires an API version
@@ -49,12 +49,11 @@ module Automatic::Plugin
     # against.
     READ_TIMEOUT = 300
 
-    # A failure that another attempt will not get past: a setting that is
-    # wrong, a request the service refuses, an answer this plugin cannot read.
+    # Retrying does not resolve an incorrect setting, a request the service
+    # refuses or a response this plugin cannot read.
     class Error < StandardError; end
 
-    # A failure that another attempt may get past: the network, a rate limit, a
-    # server error.
+    # Retrying may resolve a network error, a rate limit or a server error.
     class TemporaryError < StandardError; end
 
     def initialize(config, pipeline = [])
@@ -78,9 +77,9 @@ module Automatic::Plugin
 
     private
 
-    # Checked before the first request, because a Recipe this plugin cannot
-    # carry out is the operator's mistake and will be the same mistake on every
-    # item. The token is never named in a message.
+    # Validate the operator's Recipe settings before the first request. If
+    # the settings prevent this plugin from running, the same error will occur
+    # for every item. The token is never included in a message.
     def validate_settings
       raise ArgumentError, 'FilterClaude needs a token' if token.empty?
       raise ArgumentError, 'FilterClaude needs a model' if model.empty?
@@ -132,7 +131,7 @@ module Automatic::Plugin
           sleep(@config['interval'].to_i)
           retry
         end
-        raise Error, "FilterClaude gave up after #{retries} attempts: #{e.message}"
+        raise Error, "FilterClaude failed after #{retries} attempts: #{e.message}"
       end
     end
 
@@ -174,30 +173,30 @@ module Automatic::Plugin
       when Net::HTTPSuccess
         answer_text(parse(response.body))
       when Net::HTTPTooManyRequests, Net::HTTPServerError
-        raise TemporaryError, "Claude answered #{response.code}: #{reason(response)}"
+        raise TemporaryError, "Claude returned HTTP #{response.code}: #{reason(response)}"
       else
-        raise Error, "Claude answered #{response.code}: #{reason(response)}"
+        raise Error, "Claude returned HTTP #{response.code}: #{reason(response)}"
       end
     end
 
     def parse(body)
       JSON.parse(body.to_s)
     rescue JSON::ParserError => e
-      raise Error, "Claude answered with something that is not JSON: #{e.message}"
+      raise Error, "Claude returned a response body that is not JSON: #{e.message}"
     end
 
-    # The text of the answer, out of the content blocks the Messages API
-    # returns. A block of another type -- this API has several -- is not text
-    # and is passed over. An answer this plugin cannot find is an error and not
-    # an empty description: a Recipe that published the empty string here would
-    # have thrown the article away and reported success.
+    # Extract the answer text from the content blocks returned by the Messages
+    # API. Skip blocks of other types, which do not contain the answer text.
+    # If no answer can be extracted, report an error rather than return an
+    # empty description. Publishing an empty string here would discard the
+    # article while reporting success.
     def answer_text(body)
       blocks = body['content']
-      raise Error, 'Claude answered without a content array' unless blocks.is_a?(Array)
+      raise Error, 'Claude returned a response without a content array' unless blocks.is_a?(Array)
 
       text = blocks.select { |block| block.is_a?(Hash) && block['type'] == 'text' }.
              map { |block| block['text'].to_s }.join.strip
-      raise Error, 'Claude answered with no text content' if text.empty?
+      raise Error, 'Claude returned a response with no text content' if text.empty?
 
       text
     end
