@@ -33,8 +33,8 @@ module Automatic
         @logger ||= Logger.new($stdout)
       end
 
-      # Replace the logger. Used by the specs. A plugin has no business
-      # calling this.
+      # The specs use this setter to replace the logger. Plugins must not call
+      # it.
       attr_writer :logger
 
       # Emit a message at the given level, if the threshold admits it.

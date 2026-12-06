@@ -177,7 +177,7 @@ describe Automatic::Plugin::FilterOpenAI do
       serve(OpenAISpec.refused(Net::HTTPInternalServerError, '500', 'server error'),
             OpenAISpec.refused(Net::HTTPInternalServerError, '500', 'server error'))
       lambda { run(settings, one_item) }.
-        should raise_error(Automatic::Plugin::FilterOpenAI::Error, /gave up/)
+        should raise_error(Automatic::Plugin::FilterOpenAI::Error, /failed after/)
       posted.should have(2).requests
     end
 

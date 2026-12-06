@@ -43,7 +43,7 @@ module Automatic::Plugin
       end
     rescue StandardError => e
       Automatic::Log.puts('error',
-                          "Error detected with #{feed.link} in uploading AmazonS3: #{e.message}")
+                          "Error while uploading #{feed.link} to Amazon S3: #{e.message}")
     end
 
     def file_path(uri)

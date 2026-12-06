@@ -10,9 +10,9 @@
 # Copyright::   Copyright (c) 2012-2026 Automatic Ruby Developers.
 #
 # One transformation: the item's description goes to the Sakura AI Engine under
-# the Recipe's prompt, and the answer becomes the item's description. What that
-# transformation is -- a summary, a translation, an extraction, a
-# classification -- is the prompt's business, not this plugin's.
+# the Recipe's prompt, and the answer becomes the item's description. The prompt,
+# not this plugin, determines whether that transformation is a summary, a
+# translation, an extraction or a classification.
 #
 # The Sakura AI Engine offers an OpenAI-compatible chat completions interface,
 # and this plugin is still its own rather than a mode of FilterOpenAI. It is a
@@ -42,12 +42,11 @@ module Automatic::Plugin
     # against.
     READ_TIMEOUT = 300
 
-    # A failure that another attempt will not get past: a setting that is
-    # wrong, a request the service refuses, an answer this plugin cannot read.
+    # Retrying does not resolve an incorrect setting, a request the service
+    # refuses or a response this plugin cannot read.
     class Error < StandardError; end
 
-    # A failure that another attempt may get past: the network, a rate limit, a
-    # server error.
+    # Retrying may resolve a network error, a rate limit or a server error.
     class TemporaryError < StandardError; end
 
     def initialize(config, pipeline = [])
@@ -71,9 +70,9 @@ module Automatic::Plugin
 
     private
 
-    # Checked before the first request, because a Recipe this plugin cannot
-    # carry out is the operator's mistake and will be the same mistake on every
-    # item. The token is never named in a message.
+    # Validate the operator's Recipe settings before the first request. If
+    # the settings prevent this plugin from running, the same error will occur
+    # for every item. The token is never included in a message.
     def validate_settings
       raise ArgumentError, 'FilterSakuraAI needs a token' if token.empty?
       raise ArgumentError, 'FilterSakuraAI needs a model' if model.empty?
@@ -119,7 +118,7 @@ module Automatic::Plugin
           sleep(@config['interval'].to_i)
           retry
         end
-        raise Error, "FilterSakuraAI gave up after #{retries} attempts: #{e.message}"
+        raise Error, "FilterSakuraAI failed after #{retries} attempts: #{e.message}"
       end
     end
 
@@ -160,32 +159,33 @@ module Automatic::Plugin
       when Net::HTTPSuccess
         answer_text(parse(response.body))
       when Net::HTTPTooManyRequests, Net::HTTPServerError
-        raise TemporaryError, "the Sakura AI Engine answered #{response.code}: #{reason(response)}"
+        raise TemporaryError, "the Sakura AI Engine returned HTTP #{response.code}: #{reason(response)}"
       else
-        raise Error, "the Sakura AI Engine answered #{response.code}: #{reason(response)}"
+        raise Error, "the Sakura AI Engine returned HTTP #{response.code}: #{reason(response)}"
       end
     end
 
     def parse(body)
       JSON.parse(body.to_s)
     rescue JSON::ParserError => e
-      raise Error, "the Sakura AI Engine answered with something that is not JSON: #{e.message}"
+      raise Error, "the Sakura AI Engine returned a response body that is not JSON: #{e.message}"
     end
 
-    # The first choice's message content. An answer this plugin cannot find is
-    # an error and not an empty description: a Recipe that published the empty
-    # string here would have thrown the article away and reported success.
+    # Extract the first choice's message content. If no answer can be
+    # extracted, report an error rather than return an empty description.
+    # Publishing an empty string here would discard the article while
+    # reporting success.
     def answer_text(body)
       choices = body['choices']
       unless choices.is_a?(Array) && choices.first.is_a?(Hash)
-        raise Error, 'the Sakura AI Engine answered without a choice'
+        raise Error, 'the Sakura AI Engine returned a response without a choice'
       end
 
       message = choices.first['message']
-      raise Error, 'the Sakura AI Engine answered without a message' unless message.is_a?(Hash)
+      raise Error, 'the Sakura AI Engine returned a response without a message' unless message.is_a?(Hash)
 
       text = message['content'].to_s.strip
-      raise Error, 'the Sakura AI Engine answered with no content' if text.empty?
+      raise Error, 'the Sakura AI Engine returned a response with no content' if text.empty?
 
       text
     end

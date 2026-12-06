@@ -184,14 +184,14 @@ describe Automatic::Plugin::FilterKimi do
     it 'does not retry a network failure past the configured count' do
       Net::HTTP.stub(:start) { raise SocketError, 'getaddrinfo failed' }
       lambda { run(settings, one_item) }.
-        should raise_error(Automatic::Plugin::FilterKimi::Error, /gave up/)
+        should raise_error(Automatic::Plugin::FilterKimi::Error, /failed after/)
     end
 
     it 'gives up after the configured number of retries' do
       serve(KimiSpec.refused(Net::HTTPInternalServerError, '500', 'server error'),
             KimiSpec.refused(Net::HTTPInternalServerError, '500', 'server error'))
       lambda { run(settings, one_item) }.
-        should raise_error(Automatic::Plugin::FilterKimi::Error, /gave up/)
+        should raise_error(Automatic::Plugin::FilterKimi::Error, /failed after/)
       posted.should have(2).requests
     end
 

@@ -10,9 +10,9 @@
 # Copyright::   Copyright (c) 2012-2026 Automatic Ruby Developers.
 #
 # One transformation: the item's description goes to the OpenAI API under the
-# Recipe's prompt, and the answer becomes the item's description. What that
-# transformation is -- a summary, a translation, an extraction, a
-# classification -- is the prompt's business, not this plugin's.
+# Recipe's prompt, and the answer becomes the item's description. The prompt,
+# not this plugin, determines whether that transformation is a summary, a
+# translation, an extraction or a classification.
 #
 # This plugin knows OpenAI and nothing else. Anthropic, Google and Sakura have
 # their own plugins, because their endpoints, authentication, request bodies,
@@ -38,12 +38,11 @@ module Automatic::Plugin
     # against.
     READ_TIMEOUT = 300
 
-    # A failure that another attempt will not get past: a setting that is
-    # wrong, a request the service refuses, an answer this plugin cannot read.
+    # Retrying does not resolve an incorrect setting, a request the service
+    # refuses or a response this plugin cannot read.
     class Error < StandardError; end
 
-    # A failure that another attempt may get past: the network, a rate limit, a
-    # server error.
+    # Retrying may resolve a network error, a rate limit or a server error.
     class TemporaryError < StandardError; end
 
     def initialize(config, pipeline = [])
@@ -67,9 +66,9 @@ module Automatic::Plugin
 
     private
 
-    # Checked before the first request, because a Recipe this plugin cannot
-    # carry out is the operator's mistake and will be the same mistake on every
-    # item. The token is never named in a message.
+    # Validate the operator's Recipe settings before the first request. If
+    # the settings prevent this plugin from running, the same error will occur
+    # for every item. The token is never included in a message.
     def validate_settings
       raise ArgumentError, 'FilterOpenAI needs a token' if token.empty?
       raise ArgumentError, 'FilterOpenAI needs a model' if model.empty?
@@ -115,7 +114,7 @@ module Automatic::Plugin
           sleep(@config['interval'].to_i)
           retry
         end
-        raise Error, "FilterOpenAI gave up after #{retries} attempts: #{e.message}"
+        raise Error, "FilterOpenAI failed after #{retries} attempts: #{e.message}"
       end
     end
 
@@ -154,31 +153,31 @@ module Automatic::Plugin
       when Net::HTTPSuccess
         answer_text(parse(response.body))
       when Net::HTTPTooManyRequests, Net::HTTPServerError
-        raise TemporaryError, "OpenAI answered #{response.code}: #{reason(response)}"
+        raise TemporaryError, "OpenAI returned HTTP #{response.code}: #{reason(response)}"
       else
-        raise Error, "OpenAI answered #{response.code}: #{reason(response)}"
+        raise Error, "OpenAI returned HTTP #{response.code}: #{reason(response)}"
       end
     end
 
     def parse(body)
       JSON.parse(body.to_s)
     rescue JSON::ParserError => e
-      raise Error, "OpenAI answered with something that is not JSON: #{e.message}"
+      raise Error, "OpenAI returned a response body that is not JSON: #{e.message}"
     end
 
-    # The text of the assistant's message, out of the typed output array the
-    # Responses API returns. An answer this plugin cannot find is an error and
-    # not an empty description: a Recipe that published the empty string here
-    # would have thrown the article away and reported success.
+    # Extract the assistant's message text from the typed output array returned
+    # by the Responses API. If no answer can be extracted, report an error
+    # rather than return an empty description. Publishing an empty string here
+    # would discard the article while reporting success.
     def answer_text(body)
       output = body['output']
-      raise Error, 'OpenAI answered without an output array' unless output.is_a?(Array)
+      raise Error, 'OpenAI returned a response without an output array' unless output.is_a?(Array)
 
       text = output.select { |item| item.is_a?(Hash) && item['type'] == 'message' }.
              flat_map { |item| Array(item['content']) }.
              select { |part| part.is_a?(Hash) && part['type'] == 'output_text' }.
              map { |part| part['text'].to_s }.join.strip
-      raise Error, 'OpenAI answered with no output text' if text.empty?
+      raise Error, 'OpenAI returned a response with no output text' if text.empty?
 
       text
     end

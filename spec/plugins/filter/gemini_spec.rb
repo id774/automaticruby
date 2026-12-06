@@ -188,7 +188,7 @@ describe Automatic::Plugin::FilterGemini do
       serve(GeminiSpec.refused(Net::HTTPInternalServerError, '500', 'internal error'),
             GeminiSpec.refused(Net::HTTPInternalServerError, '500', 'internal error'))
       lambda { run(settings, one_item) }.
-        should raise_error(Automatic::Plugin::FilterGemini::Error, /gave up/)
+        should raise_error(Automatic::Plugin::FilterGemini::Error, /failed after/)
       posted.should have(2).requests
     end
 
