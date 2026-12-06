@@ -439,7 +439,7 @@ file yourself, because the framework does not.
 ```sh
 gem update automatic
 automatic --version
-automatic scaffold          # adds anything new; overwrites nothing
+automatic scaffold          # adds anything new without overwriting existing files
 ```
 
 Then run each Recipe by hand once before trusting the schedule again. Your
@@ -470,14 +470,14 @@ bundle. `plugins` is every group in the first block at once.
 | `FilterSanitize` | `sanitize` | `gem install sanitize` | `sanitize` |
 | `autodiscovery` and `inspect` subcommands | `feedbag` | `gem install feedbag` | `autodiscovery` |
 | `FilterFullFeed` | `nokogiri`, and a siteinfo file | `gem install nokogiri` | `html` |
-| `CustomFeedSVNLog` | the `svn` command; no gem | — | — |
+| `CustomFeedSVNLog` | the `svn` command (no gem required) | — | — |
 | `ProvideFluentd`, `PublishFluentd` | `fluent-logger`, and a Fluentd instance | `gem install fluent-logger` | `fluentd` |
 | `PublishMemcached` | `dalli`, and a memcached server | `gem install dalli` | `memcached` |
 | `PublishAmazonS3`, `StoreFile` S3 path | `aws-sdk-s3`, and a bucket | `gem install aws-sdk-s3` | `s3` |
-| `PublishInstapaper` | an Instapaper account; no gem | — | — |
+| `PublishInstapaper` | an Instapaper account (no gem required) | — | — |
 | `PublishEject` | the `eject` or `drutil` command | — | — |
 | `NotifyIkachan` | an `ikachan` gateway you run | — | — |
-| `FilterOpenAI`, `FilterClaude`, `FilterGemini`, `FilterSakuraAI`, `FilterKimi` | an account and an API token with that one service; no gem | — | — |
+| `FilterOpenAI`, `FilterClaude`, `FilterGemini`, `FilterSakuraAI`, `FilterKimi` | an account and an API token with that one service (no gem required) | — | — |
 | `PublishHatenaBookmark` | the current Hatena API, which it does not speak | — | — |
 
 Membership of the aggregate `plugins` group is defined in `Gemfile`. It
