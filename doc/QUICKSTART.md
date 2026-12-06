@@ -171,7 +171,7 @@ each digest as it is saved, and the document as it is written.
 sed -n '1,80p' ~/.automatic/markdown/web.md
 ```
 
-Each item is a level-2 heading followed by the metadata the feed carries:
+Each item is a level-2 heading followed by the metadata provided by the feed:
 
 ```markdown
 ## Extending the pkgsite API
@@ -237,17 +237,17 @@ bundle install
 
 `gem install nokogiri` does **not** work here: the gem installs, and the
 checkout still reports it as missing, because it is not in the bundle. That
-difference, the commands that show what the bundle holds, and the same Recipe
-plugins taken step by step through choosing their groups are in
+difference, the commands that show which gems are included in the bundle, and
+the same Recipe plugins taken step by step through choosing their groups are in
 [`DEPLOYMENT.md`](DEPLOYMENT.md) under "Working out what a Recipe needs, in a
 checkout".
 
 ## Next
 
 The Recipe is ordinary YAML. Add a site, change the Markdown path, or put
-`PublishConsoleLink` at the end to see what the pipeline holds without writing
-anything. The shipped `feed2markdown.yml` and `feed2console.yml` in
-`~/.automatic/config/example` are the same shape over an ordinary feed, for a
+`PublishConsoleLink` at the end to see the data currently in the pipeline
+without writing anything. The shipped `feed2markdown.yml` and `feed2console.yml`
+in `~/.automatic/config/example` are the same shape over an ordinary feed, for a
 site that publishes one.
 
 Taking this same pipeline further — the article bodies, one joined text, and an

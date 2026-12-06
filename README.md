@@ -121,8 +121,8 @@ a set of plugins that remain usable. See
 - **Plugins organized by role.** Subscribe, custom feed, filter, store, provide,
   notify and publish plugins compose through the same pipeline contract.
 - **Markdown out of the box.** `PublishMarkdown` writes the result as a plain
-  Markdown document, to a file or to standard output, with no service and no
-  credential behind it. It is the natural end of a new Recipe.
+  Markdown document, to a file or to standard output, without requiring an
+  external service or credentials. It is the natural end of a new Recipe.
 - **Plugins are found, not registered.** Adding one is dropping a file in a
   directory. No framework file is edited.
 - **Your plugins override the shipped ones.** `~/.automatic/plugins` is searched
@@ -136,10 +136,10 @@ a set of plugins that remain usable. See
   the framework: `gem install automatic` brings the framework's runtime
   dependencies declared in `automatic.gemspec` and the command, and installs
   neither an HTML parser nor a database — let alone an AWS SDK.
-- **No museum.** Every plugin is classified, with its reason, in
-  [`doc/PLUGINS.md`](doc/PLUGINS.md). Nothing dead is stubbed into looking
-  alive, and an integration whose service has gone is removed rather than
-  kept as a fossil.
+- **Plugin maintenance.** Every plugin is classified in
+  [`doc/PLUGINS.md`](doc/PLUGINS.md), with an explanation of its status.
+  Unsupported plugins are not made to appear functional through stubs.
+  Integrations are removed when their services have been discontinued.
 
 ## 3. Architecture
 
@@ -180,8 +180,8 @@ independent and keeping one pipeline shape are what make Automatic Ruby this
 framework rather than a collection of hard-coded applications.
 
 The pipeline normally **narrows**: subscription plugins produce, filters and
-stores reduce, publishers consume. Reading a Recipe top to bottom reads the
-data flow.
+stores reduce, publishers consume. Reading a Recipe from top to bottom shows how
+data flows through the pipeline.
 
 The full account is [`doc/BASIC_DESIGN.md`](doc/BASIC_DESIGN.md).
 
@@ -195,8 +195,9 @@ The full account is [`doc/BASIC_DESIGN.md`](doc/BASIC_DESIGN.md).
   on your platform, such as `nokogiri` or `sqlite3`. The framework's own
   dependencies are pure Ruby.
 
-Ruby 3.3 is the floor: it is the oldest maintained release the dependencies are
-resolved and tested against. Nothing older is tested or supported.
+Ruby 3.3 is the minimum supported version: it is the oldest maintained release
+the dependencies are resolved and tested against. Nothing older is tested or
+supported.
 
 Two statements, and they are not the same one:
 
