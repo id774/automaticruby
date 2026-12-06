@@ -25,8 +25,8 @@ gem install automatic
 automatic --version
 ```
 
-Working from a Git checkout instead is this same guide with one step done
-differently. "From a source checkout" at the end is that step.
+If you are working from a Git checkout, follow the same instructions with one
+exception. See "From a source checkout" at the end of this guide for that step.
 
 ## 2. Create the user directory
 
