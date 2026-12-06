@@ -22,7 +22,7 @@ describe Automatic::Plugin::SubscriptionLink do
     its(:run) { should be_empty }
   end
 
-  context "with URLs whose invalid URL" do
+  context "with invalid URLs" do
     subject {
       Automatic::Plugin::SubscriptionLink.new(
         { 'urls' => ["invalid_url"] }
@@ -32,7 +32,7 @@ describe Automatic::Plugin::SubscriptionLink do
     its(:run) { should be_empty }
   end
 
-  context "with URLs whose valid URL", :network do
+  context "with valid URLs", :network do
     subject {
       Automatic::Plugin::SubscriptionLink.new(
         { 'urls' => [
@@ -45,7 +45,7 @@ describe Automatic::Plugin::SubscriptionLink do
     its(:run) { should have(1).item }
   end
 
-  context "with retry to URLs whose valid URL", :network do
+  context "with valid URLs and retry settings", :network do
     subject {
       Automatic::Plugin::SubscriptionLink.new(
         { 'urls' => [
@@ -59,7 +59,7 @@ describe Automatic::Plugin::SubscriptionLink do
     its(:run) { should have(1).item }
   end
 
-  context "with retry to URLs whose invalid URL" do
+  context "with invalid URLs and retry settings" do
     subject {
       Automatic::Plugin::SubscriptionLink.new(
         { 'urls' => ["invalid_url"],

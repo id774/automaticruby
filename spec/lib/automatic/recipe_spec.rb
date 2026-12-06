@@ -33,7 +33,7 @@ describe Automatic::Recipe do
         {"module"=>"StorePermalink", "config"=>{"db"=>"test_permalink.db"}}]
       }
 
-      it "correctly load recipe" do
+      it "correctly loads the recipe" do
         expect(subject).to eq expected
       end
     end

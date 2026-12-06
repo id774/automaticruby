@@ -33,7 +33,7 @@ describe Automatic::Plugin::SubscriptionText do
     its(:run) { should be_empty }
   end
 
-  context "with titles whose return feed" do
+  context "when building a feed from titles" do
     subject {
       Automatic::Plugin::SubscriptionText.new(
         { 'titles' => ["hugehuge"] }
@@ -53,7 +53,7 @@ describe Automatic::Plugin::SubscriptionText do
     item.link.should be_nil
   end
 
-  context "with urls whose return feed" do
+  context "when building a feed from URLs" do
     subject {
       Automatic::Plugin::SubscriptionText.new(
         { 'urls' => ["http://hugehuge"] }
@@ -73,7 +73,7 @@ describe Automatic::Plugin::SubscriptionText do
     item.link.should == "http://hugehuge"
   end
 
-  context "with feeds whose return feed" do
+  context "when building a feed from supplied feed entries" do
     subject {
       Automatic::Plugin::SubscriptionText.new(
         { 'feeds' => [ {'title' => 'huge', 'url' => "http://hugehuge"} ] }
@@ -93,7 +93,7 @@ describe Automatic::Plugin::SubscriptionText do
     item.link.should == "http://hugehuge"
   end
 
-  context "with feeds including full fields whose return feed" do
+  context "when building a feed from entries with all fields" do
     subject {
       Automatic::Plugin::SubscriptionText.new(
         { 'feeds' => [ {'title' => 'huge', 'url' => "http://hugehuge", 'description' => "aaa", 'comments' => "bbb", 'author' => "ccc" } ] }
@@ -103,7 +103,7 @@ describe Automatic::Plugin::SubscriptionText do
     its(:run) { should have(1).feed }
   end
 
-  context "with file whose return feed" do
+  context "when building a feed from one file" do
     subject {
       Automatic::Plugin::SubscriptionText.new(
         { 'files' => ["spec/fixtures/sampleFeeds.tsv"] }
@@ -113,7 +113,7 @@ describe Automatic::Plugin::SubscriptionText do
     its(:run) { should have(1).feed }
   end
 
-  context "with files whose return feed" do
+  context "when building a feed from multiple files" do
     subject {
       Automatic::Plugin::SubscriptionText.new(
         { 'files' => ["spec/fixtures/sampleFeeds.tsv", "spec/fixtures/sampleFeeds2.tsv"] }

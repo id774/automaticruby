@@ -48,7 +48,7 @@ module Automatic::Plugin
 
       return false unless value.include?(keyword)
 
-      Automatic::Log.puts('info', "Contain by #{field}: #{item.link}")
+      Automatic::Log.puts('info', "The item matched the filter for #{field}: #{item.link}")
       true
     end
   end

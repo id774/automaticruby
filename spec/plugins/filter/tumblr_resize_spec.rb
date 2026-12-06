@@ -13,7 +13,7 @@ require File.expand_path(File.dirname(__FILE__) + '../../../spec_helper')
 require 'filter/tumblr_resize'
 
 describe Automatic::Plugin::FilterTumblrResize do
-  context "with description with filename of tumblr should be renamed 500 to 1280" do
+  context "when replacing the Tumblr image size 500 with 1280 in the description" do
     subject {
       Automatic::Plugin::FilterTumblrResize.new({},
         AutomaticSpec.generate_pipeline {
@@ -43,7 +43,7 @@ describe Automatic::Plugin::FilterTumblrResize do
 end
 
 describe Automatic::Plugin::FilterTumblrResize do
-  context "with description with filename of tumblr should be renamed 400 to 1280" do
+  context "when replacing the Tumblr image size 400 with 1280 in the description" do
     subject {
       Automatic::Plugin::FilterTumblrResize.new({},
         AutomaticSpec.generate_pipeline {
@@ -64,7 +64,7 @@ describe Automatic::Plugin::FilterTumblrResize do
 end
 
 describe Automatic::Plugin::FilterTumblrResize do
-  context "with description with filename of tumblr should be renamed 250 to 1280" do
+  context "when replacing the Tumblr image size 250 with 1280 in the description" do
     subject {
       Automatic::Plugin::FilterTumblrResize.new({},
         AutomaticSpec.generate_pipeline {
@@ -85,7 +85,7 @@ describe Automatic::Plugin::FilterTumblrResize do
 end
 
 describe Automatic::Plugin::FilterTumblrResize do
-  context "with description with filename of tumblr should be renamed 100 to 1280" do
+  context "when replacing the Tumblr image size 100 with 1280 in the description" do
     subject {
       Automatic::Plugin::FilterTumblrResize.new({},
         AutomaticSpec.generate_pipeline {

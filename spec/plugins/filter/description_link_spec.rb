@@ -19,7 +19,7 @@ if AutomaticSpec.optional_dependency?('nokogiri')
 
   describe Automatic::Plugin::FilterDescriptionLink do
 
-    context "It should be rewrite link based on the description" do
+    context "It should rewrite the link using the description" do
 
       subject {
         Automatic::Plugin::FilterDescriptionLink.new(
@@ -48,7 +48,7 @@ if AutomaticSpec.optional_dependency?('nokogiri')
       end
     end
 
-    context "It should be empty description if clear_description specified" do
+    context "It should clear the description when clear_description is enabled" do
 
       subject {
         Automatic::Plugin::FilterDescriptionLink.new({
@@ -78,7 +78,7 @@ if AutomaticSpec.optional_dependency?('nokogiri')
       end
     end
 
-    context "It should be got title if get_title specified", :network do
+    context "It should retrieve the title when get_title is enabled", :network do
 
       subject {
         Automatic::Plugin::FilterDescriptionLink.new({
@@ -110,7 +110,7 @@ if AutomaticSpec.optional_dependency?('nokogiri')
       end
     end
 
-    context "It should be handling error if 404 Not Found", :network do
+    context "It should handle HTTP 404 Not Found when retrieving a title", :network do
 
       subject {
         Automatic::Plugin::FilterDescriptionLink.new({

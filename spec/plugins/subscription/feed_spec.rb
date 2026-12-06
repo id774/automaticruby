@@ -23,7 +23,7 @@ describe Automatic::Plugin::SubscriptionFeed do
     its(:run) { should be_empty }
   end
 
-  context "with feeds whose invalid URL" do
+  context "with invalid feed URLs" do
     subject {
       Automatic::Plugin::SubscriptionFeed.new(
         { 'feeds' => ["invalid_url"] }
@@ -33,7 +33,7 @@ describe Automatic::Plugin::SubscriptionFeed do
     its(:run) { should be_empty }
   end
 
-  context "with feeds whose valid URL", :network do
+  context "with valid feed URLs", :network do
     subject {
       Automatic::Plugin::SubscriptionFeed.new(
         { 'feeds' => [
@@ -45,7 +45,7 @@ describe Automatic::Plugin::SubscriptionFeed do
     its(:run) { should have(1).feed }
   end
 
-  context "with retry to feeds whose valid URL", :network do
+  context "with valid feed URLs and retry settings", :network do
     subject {
       Automatic::Plugin::SubscriptionFeed.new(
         { 'feeds' => [
@@ -59,7 +59,7 @@ describe Automatic::Plugin::SubscriptionFeed do
     its(:run) { should have(1).feed }
   end
 
-  context "with retry to feeds whose invalid URL" do
+  context "with invalid feed URLs and retry settings" do
     subject {
       Automatic::Plugin::SubscriptionFeed.new(
         { 'feeds' => ["invalid_url"],
