@@ -255,7 +255,7 @@ describe Automatic::Plugin::FilterIgnore do
     end
   end
 
-  context "with item base exclusion by links" do
+  context "when excluding individual items by their links" do
     subject {
       Automatic::Plugin::FilterIgnore.new({
         'link' => ["dddd"],
@@ -293,7 +293,7 @@ describe Automatic::Plugin::FilterIgnore do
     end
   end
 
-  context "with item base exclusion by description" do
+  context "when excluding individual items by their descriptions" do
     subject {
       Automatic::Plugin::FilterIgnore.new({
         'description' => ["aaaa"],

@@ -39,7 +39,7 @@ module Automatic::Plugin
       if uri.scheme == 'file'
         upload(file_path(uri))
       else
-        Automatic::Log.puts('warn', 'Skip feed due to uri scheme is not file.')
+        Automatic::Log.puts('warn', 'Skipping the feed because its URI scheme is not file.')
       end
     rescue StandardError => e
       Automatic::Log.puts('error',

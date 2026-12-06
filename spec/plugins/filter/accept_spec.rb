@@ -14,7 +14,7 @@ require 'filter/accept'
 
 describe Automatic::Plugin::FilterAccept do
 
-  context "with contain by title" do
+  context "when matching titles" do
 
     subject {
       Automatic::Plugin::FilterAccept.new({
@@ -31,7 +31,7 @@ describe Automatic::Plugin::FilterAccept do
     end
   end
 
-  context "with contain by title" do
+  context "when matching titles" do
     subject {
       Automatic::Plugin::FilterAccept.new({
         'title' => ["foo"],
@@ -48,7 +48,7 @@ describe Automatic::Plugin::FilterAccept do
     end
   end
 
-  context "with contain by title" do
+  context "when matching titles" do
     subject {
       Automatic::Plugin::FilterAccept.new({
         'title' => ["o"],
@@ -64,7 +64,7 @@ describe Automatic::Plugin::FilterAccept do
     end
   end
 
-  context "with contain by links" do
+  context "when matching links" do
     subject {
       Automatic::Plugin::FilterAccept.new({
         'link' => ["comment"],
@@ -80,7 +80,7 @@ describe Automatic::Plugin::FilterAccept do
     end
   end
 
-  context "with contain by links" do
+  context "when matching links" do
     subject {
       Automatic::Plugin::FilterAccept.new({
         'link' => ["comment"],
@@ -96,7 +96,7 @@ describe Automatic::Plugin::FilterAccept do
     end
   end
 
-  context "with contain by links" do
+  context "when matching links" do
     subject {
       Automatic::Plugin::FilterAccept.new({
         'link' => ["hoge"],
@@ -112,7 +112,7 @@ describe Automatic::Plugin::FilterAccept do
     end
   end
 
-  context "with contain by links" do
+  context "when matching links" do
     subject {
       Automatic::Plugin::FilterAccept.new({
         'link' => ["hoge"],
@@ -128,7 +128,7 @@ describe Automatic::Plugin::FilterAccept do
     end
   end
 
-  context "with contain by links" do
+  context "when matching links" do
     subject {
       Automatic::Plugin::FilterAccept.new({
         'link' => ["github"],
@@ -144,7 +144,7 @@ describe Automatic::Plugin::FilterAccept do
     end
   end
 
-  context "with contain by links" do
+  context "when matching links" do
     subject {
       Automatic::Plugin::FilterAccept.new({
         'link' => [""],
@@ -160,7 +160,7 @@ describe Automatic::Plugin::FilterAccept do
     end
   end
 
-  context "with contain by description" do
+  context "when matching descriptions" do
     subject {
       Automatic::Plugin::FilterAccept.new({
         'description' => ["comment"],
@@ -176,7 +176,7 @@ describe Automatic::Plugin::FilterAccept do
     end
   end
 
-  context "with contain by description" do
+  context "when matching descriptions" do
     subject {
       Automatic::Plugin::FilterAccept.new({
         'description' => [""],
@@ -192,7 +192,7 @@ describe Automatic::Plugin::FilterAccept do
     end
   end
 
-  context "with contain by description" do
+  context "when matching descriptions" do
     subject {
       Automatic::Plugin::FilterAccept.new({
         'description' => ["bbb"],
@@ -223,7 +223,7 @@ describe Automatic::Plugin::FilterAccept do
     end
   end
 
-  context "with contain by description" do
+  context "when matching descriptions" do
     subject {
       Automatic::Plugin::FilterAccept.new({
         'description' => ["aaaa"],
@@ -257,7 +257,7 @@ describe Automatic::Plugin::FilterAccept do
     end
   end
 
-  context "with item base contain by links" do
+  context "when matching links of individual items" do
     subject {
       Automatic::Plugin::FilterAccept.new({
         'link' => ["dddd"],
@@ -295,7 +295,7 @@ describe Automatic::Plugin::FilterAccept do
     end
   end
 
-  context "with item base contain by description" do
+  context "when matching descriptions of individual items" do
     subject {
       Automatic::Plugin::FilterAccept.new({
         'description' => ["aaaa"],

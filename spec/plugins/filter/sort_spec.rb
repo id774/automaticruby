@@ -13,7 +13,7 @@ require File.expand_path(File.dirname(__FILE__) + '../../../spec_helper')
 require 'filter/sort'
 
 describe Automatic::Plugin::FilterSort do
-  context "It should be asc sorted" do
+  context "It should be sorted in ascending order" do
     subject {
       Automatic::Plugin::FilterSort.new(
         {
@@ -57,7 +57,7 @@ describe Automatic::Plugin::FilterSort do
     end
   end
 
-  context "It should be asc sorted" do
+  context "It should be sorted in ascending order" do
     subject {
       Automatic::Plugin::FilterSort.new(
         {
@@ -101,7 +101,7 @@ describe Automatic::Plugin::FilterSort do
     end
   end
 
-  context "It should be desc sorted" do
+  context "It should be sorted in descending order" do
     subject {
       Automatic::Plugin::FilterSort.new(
         {
@@ -145,7 +145,7 @@ describe Automatic::Plugin::FilterSort do
     end
   end
 
-  context "It should be desc sorted" do
+  context "It should be sorted in descending order" do
     subject {
       Automatic::Plugin::FilterSort.new(
         {

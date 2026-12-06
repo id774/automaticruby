@@ -22,7 +22,7 @@ describe Automatic::Plugin::SubscriptionXml do
     its(:run) { should be_empty }
   end
 
-  context "with URLs whose invalid URL" do
+  context "with invalid URLs" do
     subject {
       Automatic::Plugin::SubscriptionXml.new(
         { 'urls' => ["invalid_url"] }
@@ -32,7 +32,7 @@ describe Automatic::Plugin::SubscriptionXml do
     its(:run) { should be_empty }
   end
 
-  context "with URLs whose invalid Xml", :network do
+  context "with URLs that return invalid XML", :network do
     subject {
       Automatic::Plugin::SubscriptionXml.new(
         { 'urls' => [
@@ -44,7 +44,7 @@ describe Automatic::Plugin::SubscriptionXml do
     its(:run) { should be_empty }
   end
 
-  context "with URLs whose valid XML", :network do
+  context "with URLs that return valid XML", :network do
     subject {
       Automatic::Plugin::SubscriptionXml.new(
         { 'urls' => [
@@ -57,7 +57,7 @@ describe Automatic::Plugin::SubscriptionXml do
     its(:run) { should have(1).item }
   end
 
-  context "with retry to URLs whose valid XML", :network do
+  context "with URLs that return valid XML and retry settings", :network do
     subject {
       Automatic::Plugin::SubscriptionXml.new(
         { 'urls' => [
@@ -71,7 +71,7 @@ describe Automatic::Plugin::SubscriptionXml do
     its(:run) { should have(1).item }
   end
 
-  context "with retry to URLs whose invalid XML" do
+  context "with an invalid URL and retry settings" do
     subject {
       Automatic::Plugin::SubscriptionXml.new(
         { 'urls' => ["invalid_url"],

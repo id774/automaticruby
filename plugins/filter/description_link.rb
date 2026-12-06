@@ -65,7 +65,7 @@ module Automatic::Plugin
 
       Nokogiri::HTML.parse(page(url)).xpath('//title').text
     rescue StandardError => e
-      Automatic::Log.puts('warn', "Failed in get title for: #{url}, #{e.message}")
+      Automatic::Log.puts('warn', "Failed to retrieve the title for #{url}: #{e.message}")
       nil
     end
 

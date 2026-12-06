@@ -61,7 +61,7 @@ describe Automatic do
     describe "#user_dir" do
       subject { Automatic.user_dir }
 
-      it "return valid value" do
+      it "returns a valid value" do
         expect(subject).to eq File.join(APP_ROOT, "spec/user_dir")
       end
     end
@@ -69,7 +69,7 @@ describe Automatic do
     describe "#user_plugins_dir" do
       subject { Automatic.user_plugins_dir }
 
-      it "return valid value" do
+      it "returns a valid value" do
         expect(subject).to eq File.join(APP_ROOT, "spec/user_dir/plugins")
       end
     end
@@ -88,7 +88,7 @@ describe Automatic do
     describe "#user_dir" do
       subject { Automatic.user_dir }
 
-      it "return valid value" do
+      it "returns a valid value" do
         expect(subject).to eq File.expand_path("~/") + "/.automatic"
       end
     end
@@ -96,7 +96,7 @@ describe Automatic do
     describe "#user_plugins_dir" do
       subject { Automatic.user_plugins_dir }
 
-      it "return valid value" do
+      it "returns a valid value" do
         expect(subject).to eq File.expand_path("~/") + "/.automatic/plugins"
       end
     end
