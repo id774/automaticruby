@@ -481,11 +481,11 @@ message construction — and the rest is left to the integration Recipes under
 | --- | --- | --- |
 | `Subscription` | Acquire from outside and produce a pipeline | Publish |
 | `CustomFeed` | Build a feed from a source that is not one | Filter |
-| `Filter` | Select, reorder, rewrite; return a pipeline | Have side effects outside the pipeline |
+| `Filter` | Select, reorder, or rewrite items and return a pipeline | Have side effects outside the pipeline |
 | `Store` | Persist, and drop what has been seen before | Send anything outward |
 | `Provide` | Emit `content_encoded` elsewhere | Alter the pipeline |
 | `Notify` | Send a notification, return the pipeline unchanged | Alter the pipeline |
-| `Publish` | Send the result out, print it, or write it as a document; return the pipeline | Alter the pipeline |
+| `Publish` | Send the result out, print it, or write it as a document. Return the pipeline | Alter the pipeline |
 
 Nothing enforces this. It is what makes a Recipe readable, and it is what a
 reviewer will ask about.
@@ -934,7 +934,7 @@ Recipe:
 
 | Key | Type | Meaning |
 | --- | --- | --- |
-| `max_items` | integer | Maximum items passed by the whole pipeline. Required; must be greater than zero. |
+| `max_items` | integer | Maximum items passed by the whole pipeline. This value is required and must be greater than zero. |
 
 Items are selected in feed order, then item order, up to `max_items`. The
 grouping of the input feeds is kept in the output, and a feed that contributed
@@ -1133,7 +1133,7 @@ Recipe:
 
 | Key | Type | Meaning |
 | --- | --- | --- |
-| `batch_items` | integer | Maximum source items in one batch. Required; must be greater than zero. |
+| `batch_items` | integer | Maximum source items in one batch. This value is required and must be greater than zero. |
 
 The whole pipeline is collected in feed order, then item order, and sliced
 into batches of `batch_items` source items. Each batch becomes one item titled
@@ -1912,7 +1912,7 @@ with HTTP basic authentication over TLS.
 | Key | Type | Meaning |
 | --- | --- | --- |
 | `email` | string | Account. Required. |
-| `password` | string | Password; may be empty for an account without one. |
+| `password` | string | The password may be empty for an account without one. |
 | `retry` | integer | Attempts after the first. Default `0`. |
 | `interval` | integer | Seconds between posts. Default `0`. |
 
