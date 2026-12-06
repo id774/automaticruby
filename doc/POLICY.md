@@ -43,6 +43,24 @@ control flow, less state, fewer dependencies, fewer side effects, fewer moving
 parts, and fewer operational assumptions. Simplicity is judged by the number of
 necessary concepts and behaviors, not by line count alone.
 
+**Write in natural English.**
+
+All English text must follow standard English grammar, usage, and idiom.
+Write clear, natural sentences that readers can understand without relying
+on conventions or shorthand specific to programmers. Use technical terms
+where necessary, but avoid unnatural phrasing, unnecessary metaphors,
+personification, and excessive abbreviation.
+
+Do not use semicolons in prose. Use separate sentences or restructure the
+sentence instead. Semicolons are permitted only when required by programming
+language syntax, machine-readable formats, or other unavoidable requirements,
+such as preserving a verbatim quotation. Stylistic preference alone does not
+justify their use.
+
+This principle applies to all English text, including source code comments,
+docstrings, help text, diagnostic messages, log messages, documentation,
+commit messages, pull request titles and descriptions, and version histories.
+
 ## 1. General Policy
 
 ### 1.1 Purpose and scope
