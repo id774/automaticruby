@@ -392,8 +392,8 @@ module Automatic::Plugin
 
 ```text
 The `dalli` gem is not installed. It is needed by PublishMemcached. Install it
-with `gem install dalli`, or in a source checkout add its group to the bundle;
-see the optional plugin dependencies in doc/DEPLOYMENT.md.
+with `gem install dalli`, or in a source checkout add its group to the bundle.
+See the optional plugin dependencies in doc/DEPLOYMENT.md.
 ```
 
 Pass `gem_name:` where the gem's name differs from the path required, as

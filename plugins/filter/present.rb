@@ -45,8 +45,8 @@ module Automatic::Plugin
       unknown = names - FIELDS
       unless unknown.empty?
         raise ArgumentError,
-              "FilterPresent cannot inspect #{unknown.join(', ')}; " \
-              "the fields are #{FIELDS.join(', ')}"
+              "FilterPresent cannot inspect #{unknown.join(', ')}. " \
+              "The fields are #{FIELDS.join(', ')}"
       end
 
       duplicated = names.tally.select { |_name, count| count > 1 }.keys

@@ -73,7 +73,7 @@ module Automatic
       raise OptionalDependencyError,
             "The `#{gem_name}` gem is not installed. It is needed by #{needed_by}. " \
             "Install it with `gem install #{gem_name}`, or in a source checkout add " \
-            'its group to the bundle; see the optional plugin dependencies in ' \
+            'its group to the bundle. See the optional plugin dependencies in ' \
             "doc/DEPLOYMENT.md. (#{e.message})"
     end
 

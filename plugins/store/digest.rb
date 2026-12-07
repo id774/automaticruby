@@ -125,8 +125,8 @@ module Automatic::Plugin
       unknown = names - FIELDS
       unless unknown.empty?
         raise ArgumentError,
-              "StoreDigest cannot take a digest over #{unknown.join(', ')}; " \
-              "the fields are #{FIELDS.join(', ')}"
+              "StoreDigest cannot calculate a digest for #{unknown.join(', ')}. " \
+              "The fields are #{FIELDS.join(', ')}"
       end
 
       duplicated = names.tally.select { |_name, count| count > 1 }.keys
@@ -145,8 +145,8 @@ module Automatic::Plugin
 
       if digest.nil?
         Automatic::Log.puts('warn',
-                            "StoreDigest: no digestable content for #{item.link}; " \
-                            'passing item unchanged')
+                            "StoreDigest: no content to hash for #{item.link}. " \
+                            'The item will pass through unchanged')
         return true
       end
 

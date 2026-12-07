@@ -67,7 +67,7 @@ source plugins -> shared pipeline -> optional filters / stores -> publishers
 ```
 
 ```text
-bin/automatic                 process entry point; exit status only
+bin/automatic                 process entry point returning only an exit status
         |
         v
 lib/automatic/cli.rb          option parsing, subcommands, error reporting
@@ -408,7 +408,7 @@ Pipeline.run(recipe)
   |      prints each item
   |    -> [feed'']
   v
-the final value is discarded; CLI returns 0
+the CLI discards the final value and returns 0
 ```
 
 Three properties of that flow are the design:

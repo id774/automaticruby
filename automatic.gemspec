@@ -21,8 +21,8 @@ Gem::Specification.new do |spec|
   spec.summary     = 'Automatic Ruby'
   spec.description = <<~DESC
     A Ruby framework for general-purpose automatic processing. A job is
-    described in a YAML file called a Recipe, which names plugins in order;
-    each plugin receives the previous one's output and returns the next one's
+    described in a YAML file called a Recipe, which names plugins in order.
+    Each plugin receives the previous one's output and returns the next one's
     input. Subscribing, filtering, storing and publishing are all plugins, and
     a plugin is found by name on a search path rather than registered.
   DESC

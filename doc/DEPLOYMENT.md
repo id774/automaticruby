@@ -581,7 +581,7 @@ the second plugin is loaded.
 ```text
 automatic: The `activerecord` gem is not installed. It is needed by the store
 plugins. Install it with `gem install activerecord`, or in a source checkout add
-its group to the bundle; see the optional plugin dependencies in
+its group to the bundle. See the optional plugin dependencies in
 doc/DEPLOYMENT.md. (cannot load such file -- active_record)
 ```
 

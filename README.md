@@ -144,7 +144,7 @@ a set of plugins that remain usable. See
 ## 3. Architecture
 
 ```text
-bin/automatic                 process entry point; exit status only
+bin/automatic                 process entry point returning only an exit status
         |
         v
 Automatic::CLI                options, subcommands, error reporting
@@ -618,7 +618,7 @@ Rules worth knowing before you start:
 ├── lib/
 │   ├── automatic.rb         The module: directories, and run
 │   └── automatic/
-│       ├── cli.rb           Options and subcommands; returns an exit status
+│       ├── cli.rb           Handles options and subcommands, returning an exit status
 │       ├── recipe.rb        Loads and validates a Recipe
 │       ├── pipeline.rb      Finds plugins by name and runs them in order
 │       ├── log.rb           Levelled logging to standard output
@@ -636,7 +636,7 @@ Rules worth knowing before you start:
 │   ├── provide/             Emit the payload elsewhere
 │   ├── notify/              Send a notification
 │   └── publish/             Send the result out, print it, or write it as a document
-├── config/                  Example Recipes; scaffold copies these out
+├── config/                  Example Recipes copied by scaffold
 ├── assets/siteinfo/         Data files plugins read
 ├── db/                      Fallback for SQLite files when ~/.automatic/db is absent
 ├── spec/                    RSpec suite, mirroring lib/ and plugins/
@@ -644,7 +644,7 @@ Rules worth knowing before you start:
 │   ├── fixtures/            Fixtures for the manual tests
 │   └── integration/         Recipes run by hand against real services
 ├── script/build             Runs what CI runs, plus the integration recipes
-├── vendor/                  Legacy placeholder; the normal setup does not install gems here
+├── vendor/                  Legacy placeholder. The normal setup does not install gems here.
 ├── doc/                     See below
 ├── automatic.gemspec        Hand-maintained
 ├── Gemfile
