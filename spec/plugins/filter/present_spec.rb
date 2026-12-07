@@ -69,7 +69,7 @@ describe Automatic::Plugin::FilterPresent do
     lambda { Automatic::Plugin::FilterPresent.new({ 'fields' => %w[title date] }, []) }.
       should raise_error(
         ArgumentError,
-        'FilterPresent cannot inspect date; the fields are title, link, description, ' \
+        'FilterPresent cannot inspect date. The fields are title, link, description, ' \
         'author, comments, source, content_encoded'
       )
   end
