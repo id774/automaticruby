@@ -1,6 +1,11 @@
 automaticruby Repository Version History
 ========================================
 
+v26.12 (Release Date: TBD)
+--------------------------
+- Improve English in documentation, source comments, and diagnostic messages,
+  and clarify repository maintenance policies.
+
 v26.09 (2026-09-23)
 -------------------
 - Add FilterKimi for the Kimi API, using its OpenAI-compatible Chat Completions
