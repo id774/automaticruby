@@ -172,7 +172,7 @@ v12.9.1 (2012-09-18)
 
 v12.9.0 (2012-09-18)
 --------------------
-- Unify the format of the pipeline to a feed object, an array of feeds; some
+- Unify the pipeline format to a feed object, an array of feeds. Some
   plugins lost backward compatibility.
 - Add the plugins Subscription::Link, Subscription::Twitter, Filter::Image and
   Filter::AbsoluteURI.
@@ -230,8 +230,8 @@ Notes on this record
 - Entries from v12.02 to v14.12.0 were moved here from doc/ChangeLog, unchanged in
   date or content, one bullet per change.
 - v14.10.1, v14.12.1 and v14.12.2 were released and recorded in the commit log but
-  never in doc/ChangeLog; their entries above are reconstructed from it.
-- No Git tag exists for any release before v26.08; the version numbers above are
+  never in doc/ChangeLog. The entries above are reconstructed from the log.
+- No Git tag exists for any release before v26.08. The version numbers above are
   those recorded in the VERSION file at the time.
 - Between v14.12.2 and v26.08 the only committed change was adding
   test/integration/test_pdf2local.yml (April 2015), folded into v26.08.

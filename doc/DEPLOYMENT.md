@@ -396,8 +396,8 @@ mkdir -p ~/.automatic/log
 Points that matter in an unattended run:
 
 - **Use an absolute path to the command.** `cron` has a short `PATH`. `command
-  -v automatic` gives you the path; in a checkout it is `bundle exec` from the
-  checkout directory, so use a small wrapper script rather than a long `cron`
+  -v automatic` gives you the path. In a checkout, use `bundle exec` from the
+  checkout directory. Use a small wrapper script rather than a long `cron`
   line.
 - **Capture both streams.** `2>&1` matters: the log goes to standard output and
   errors go to standard error.

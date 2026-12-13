@@ -1,4 +1,4 @@
-# Bundler resolves dependencies per environment; this is a library, so the
+# Bundler resolves dependencies per environment. This is a library, so the
 # lock file is not committed. See doc/POLICY.md section 9.4.
 Gemfile.lock
 .bundle/
